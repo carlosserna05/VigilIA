@@ -1,0 +1,26 @@
+# Core Framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Database
+sqlalchemy
+alembic
+
+# Security
+python-jose[cryptography]
+passlib[bcrypt]
+python-dotenv
+
+# Computer Vision
+opencv-python
+numpy
+Pillow
+
+# Notifications
+requests
+
+# Utilities
+pydantic
+pydantic-settings
+email-validator

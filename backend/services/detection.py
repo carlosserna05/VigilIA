@@ -1,6 +1,6 @@
 import cv2
 import numpy as np
-from typing import Optional, List, tuple
+from typing import Optional, List, Tuple
 import os
 from datetime import datetime
 import logging
@@ -18,7 +18,7 @@ class FaceDetector:
         logger.info("FaceDetector inicializando correctamente")
 
 
-    def detect_faces(self, fram:np.ndarray) -> List[Tupple[int,int.int]]:
+    def detect_faces(self, frame:np.ndarray) -> List[Tuple[int,int,int,int]]:
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
         faces=self.face_cascade.detectMultiScale(
@@ -33,7 +33,7 @@ class FaceDetector:
     
     def capture_frame_from_camera(self, camera_source) ->Optional[np.ndarray]:
         try:
-            cap=cv2.VideoCaptura(camera_source)
+            cap=cv2.VideoCapture(camera_source)
 
             if not cap.isOpened():
                 logger.error(f"No se pudo abrir cámara: {camera_source}")
@@ -70,7 +70,7 @@ class FaceDetector:
             logger.error(f"Error guardando frame: {e}")
             return False
         
-    def draw_faces(seld, frame: np.ndarray, faces: List[Tuple[int,int,int,int]])
+    def draw_faces(seld, frame: np.ndarray, faces: List[Tuple[int,int,int,int]]) ->np.ndarray:
         frame_copy = frame.copy()
 
         for(x,y,w,h) in faces:
@@ -79,7 +79,7 @@ class FaceDetector:
             cv2.putText(
                 frame_copy,
                 "Face",
-                (x,y-10)
+                (x,y-10),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.5,
                 (0,255,0),
@@ -145,7 +145,7 @@ class FaceDetector:
 
         cv2.putText(
             alert_frame,
-            datetime.now(),strftime("%Y-%m-%d %H:%M:%S"),
+            datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             (10,70),
             cv2.FONT_HERSHEY_SIMPLEX,
             1,
